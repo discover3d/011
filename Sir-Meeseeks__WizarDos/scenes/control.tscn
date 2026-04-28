@@ -1,0 +1,129 @@
+[gd_scene load_steps=7 format=1]
+
+[ext_resource path="res://scripts/control.gd" type="Script" id=1]
+[ext_resource path="res://font/customTiny.fnt" type="BitmapFont" id=2]
+
+[sub_resource type="CanvasItemShader" id=1]
+
+_code = {
+"fragment": "",
+"fragment_ofs": 0,
+"light": "",
+"light_ofs": 0,
+"vertex": "",
+"vertex_ofs": 0
+}
+
+[sub_resource type="CanvasItemMaterial" id=2]
+
+shader/shader = SubResource( 1 )
+shader/shading_mode = 0
+
+[sub_resource type="DynamicFontData" id=3]
+
+font_path = "res://font/Enchanted Land DEMO.otf"
+
+[sub_resource type="DynamicFont" id=4]
+
+font/size = 180
+font/use_mipmaps = false
+font/use_filter = false
+font/font = SubResource( 3 )
+
+[node name="control" type="Node2D"]
+
+process/pause_mode = 2
+z/z = 1
+script/script = ExtResource( 1 )
+
+[node name="background" type="ColorFrame" parent="."]
+
+visibility/visible = false
+visibility/self_opacity = 0.5
+focus/ignore_mouse = false
+focus/stop_mouse = true
+size_flags/horizontal = 2
+size_flags/vertical = 2
+margin/left = 0.0
+margin/top = 0.0
+margin/right = 1664.0
+margin/bottom = 936.0
+color = Color( 0, 0, 0, 1 )
+
+[node name="window" type="ColorFrame" parent="background"]
+
+editor/display_folded = true
+material/material = SubResource( 2 )
+focus/ignore_mouse = false
+focus/stop_mouse = true
+size_flags/horizontal = 2
+size_flags/vertical = 2
+margin/left = 396.0
+margin/top = 168.0
+margin/right = 1268.0
+margin/bottom = 381.0
+color = Color( 0.851563, 0.822976, 0.518921, 1 )
+
+[node name="announcment" type="Label" parent="background/window"]
+
+focus/ignore_mouse = true
+focus/stop_mouse = true
+size_flags/horizontal = 2
+size_flags/vertical = 0
+margin/left = 0.0
+margin/top = 0.0
+margin/right = 872.0
+margin/bottom = 213.0
+custom_fonts/font = SubResource( 4 )
+custom_colors/font_color = Color( 0, 0, 0, 1 )
+align = 1
+valign = 1
+percent_visible = 1.0
+lines_skipped = 0
+max_lines_visible = -1
+
+[node name="buttonReset" type="Button" parent="background"]
+
+process/pause_mode = 2
+focus/ignore_mouse = false
+focus/stop_mouse = true
+size_flags/horizontal = 2
+size_flags/vertical = 2
+margin/left = 458.0
+margin/top = 459.0
+margin/right = 742.0
+margin/bottom = 554.0
+custom_fonts/font = ExtResource( 2 )
+custom_colors/font_color = Color( 0.89, 0.89, 0.71, 1 )
+toggle_mode = false
+enabled_focus_mode = 2
+shortcut = null
+text = "Reset"
+flat = false
+clip_text = true
+
+[node name="buttonMenu" type="Button" parent="background"]
+
+process/pause_mode = 2
+focus/ignore_mouse = false
+focus/stop_mouse = true
+size_flags/horizontal = 2
+size_flags/vertical = 2
+margin/left = 921.0
+margin/top = 459.0
+margin/right = 1205.0
+margin/bottom = 558.0
+custom_fonts/font = ExtResource( 2 )
+custom_colors/font_color = Color( 0.89, 0.89, 0.71, 1 )
+toggle_mode = false
+enabled_focus_mode = 2
+shortcut = null
+text = "Menu"
+flat = false
+clip_text = true
+
+[connection signal="pressed" from="background/buttonReset" to="." method="_on_buttonReset_pressed"]
+
+[connection signal="pressed" from="background/buttonMenu" to="." method="_on_buttonMenu_pressed"]
+
+

@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://bpix8v2ktsf0u"]
+
+[ext_resource type="Script" path="res://GunTower.gd" id="1_hjsig"]
+[ext_resource type="PackedScene" uid="uid://dxkkckswrfdtc" path="res://soldier_entity.tscn" id="2_pwsrq"]
+[ext_resource type="PackedScene" uid="uid://clx7bg4kof7n2" path="res://tower_utils.tscn" id="3_jjthq"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a8i5k"]
+radius = 0.305122
+height = 1.03808
+
+[node name="Soldier" type="Node3D"]
+script = ExtResource("1_hjsig")
+reload_time = 0.1
+tower_name = "Soldier"
+tower_range = 3.0
+cost = 300
+
+[node name="Entity" parent="." instance=ExtResource("2_pwsrq")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+
+[node name="TowerUtils" parent="." instance=ExtResource("3_jjthq")]
+
+[node name="TowerCollider" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.216622, 0)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TowerCollider"]
+shape = SubResource("CapsuleShape3D_a8i5k")

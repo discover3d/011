@@ -1,0 +1,99 @@
+[gd_scene load_steps=7 format=3 uid="uid://cpn3k6nr748vg"]
+
+[ext_resource type="Texture2D" uid="uid://cv34onredtgte" path="res://sprites/heal.png" id="1_2h0xa"]
+[ext_resource type="Texture2D" uid="uid://cgf0uoc86lrol" path="res://sprites/circle.png" id="2_1tpxv"]
+[ext_resource type="Script" path="res://scripts/Circle.gd" id="2_r1ndt"]
+[ext_resource type="Script" path="res://scripts/Spawner.gd" id="3_g6cy7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_17f5d"]
+radius = 45.1221
+
+[sub_resource type="Environment" id="Environment_a3k1r"]
+background_mode = 3
+glow_enabled = true
+glow_levels/7 = 16.0
+glow_bloom = 1.0
+
+[node name="game" type="Node2D"]
+metadata/_edit_horizontal_guides_ = []
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Score" type="Label" parent="CanvasLayer"]
+offset_left = 50.0
+offset_top = 50.0
+offset_right = 187.0
+offset_bottom = 103.0
+theme_override_font_sizes/font_size = 36
+text = "Score: 0"
+
+[node name="Highscore" type="Label" parent="CanvasLayer"]
+offset_left = 50.0
+offset_top = 103.0
+offset_right = 265.0
+offset_bottom = 156.0
+theme_override_font_sizes/font_size = 36
+text = "Highscore: 0"
+
+[node name="Lives" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 51.0
+offset_top = 165.0
+offset_right = 191.0
+offset_bottom = 205.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Lives"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_2h0xa")
+expand_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/Lives"]
+offset_left = 50.0
+offset_right = 90.0
+offset_bottom = 40.0
+texture = ExtResource("1_2h0xa")
+expand_mode = 1
+
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/Lives"]
+offset_left = 100.0
+offset_right = 140.0
+offset_bottom = 40.0
+texture = ExtResource("1_2h0xa")
+expand_mode = 1
+
+[node name="Environment" type="Node2D" parent="."]
+
+[node name="Circle" type="RigidBody2D" parent="Environment"]
+position = Vector2(600, 550)
+freeze = true
+freeze_mode = 1
+script = ExtResource("2_r1ndt")
+speed = 400.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Environment/Circle"]
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("2_1tpxv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Circle"]
+shape = SubResource("CircleShape2D_17f5d")
+
+[node name="Spawner" type="Timer" parent="Environment"]
+wait_time = 2.0
+autostart = true
+script = ExtResource("3_g6cy7")
+time_decrease = 0.1
+min_time = 0.5
+powerup_chance = 0.5
+
+[node name="Setup" type="Node2D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Setup"]
+environment = SubResource("Environment_a3k1r")
+
+[node name="Camera2D" type="Camera2D" parent="Setup"]
+position = Vector2(600, 325)
+
+[connection signal="timeout" from="Environment/Spawner" to="Environment/Spawner" method="_on_timeout"]

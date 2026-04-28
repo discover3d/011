@@ -1,0 +1,85 @@
+[gd_scene load_steps=14 format=3 uid="uid://ditbfscvbbgbj"]
+
+[ext_resource type="Texture2D" uid="uid://cp4iq5fd6j8be" path="res://art/background.png" id="1_jik3t"]
+[ext_resource type="PackedScene" uid="uid://bjs1k26lg6k2m" path="res://scenes/card_ui/card_ui.tscn" id="2_b2ha8"]
+[ext_resource type="Script" path="res://scenes/ui/hand.gd" id="2_kgngg"]
+[ext_resource type="PackedScene" uid="uid://dpr8vuklyc16b" path="res://enemy/enemy.tscn" id="2_mbsd0"]
+[ext_resource type="PackedScene" uid="uid://1oaohut4iuvn" path="res://scenes/card_target_selector/card_target_selector.tscn" id="3_fe5xj"]
+[ext_resource type="Resource" uid="uid://df4rkrjq15d11" path="res://enemies/crab/test_enemy.tres" id="3_t2haq"]
+[ext_resource type="Resource" uid="uid://0cdh10ylsgkq" path="res://characters/warrior/cards/warrior_axe_attack.tres" id="4_bs4d1"]
+[ext_resource type="PackedScene" uid="uid://u2lw5j7yrv1i" path="res://scenes/player/player.tscn" id="4_n3o6t"]
+[ext_resource type="Resource" uid="uid://bdcfddv8bjf68" path="res://characters/warrior/cards/warrior_block.tres" id="5_7d2tf"]
+[ext_resource type="Resource" uid="uid://cdtl5ylpxledp" path="res://characters/warrior/warrior.tres" id="5_kjivu"]
+[ext_resource type="PackedScene" uid="uid://6vdilq5fjypn" path="res://scenes/ui/mana_ui.tscn" id="11_cf5t3"]
+[ext_resource type="PackedScene" uid="uid://dtxu82tvdly62" path="res://scenes/ui/tooltip.tscn" id="12_h5k10"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vhnwa"]
+size = Vector2(256, 100)
+
+[node name="Battle" type="Node2D"]
+metadata/_edit_lock_ = true
+
+[node name="Background" type="Sprite2D" parent="."]
+modulate = Color(0.368627, 0.368627, 0.368627, 1)
+texture = ExtResource("1_jik3t")
+centered = false
+metadata/_edit_lock_ = true
+
+[node name="CardDropArea" type="Area2D" parent="."]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CardDropArea"]
+position = Vector2(128, 50)
+shape = SubResource("RectangleShape2D_vhnwa")
+debug_color = Color(0, 0.6, 0.701961, 0.192157)
+
+[node name="Enemy" parent="." instance=ExtResource("2_mbsd0")]
+position = Vector2(209, 78)
+stats = ExtResource("3_t2haq")
+
+[node name="CardTargetSelector" parent="." instance=ExtResource("3_fe5xj")]
+
+[node name="Player" parent="." instance=ExtResource("4_n3o6t")]
+position = Vector2(53, 74)
+stats = ExtResource("5_kjivu")
+
+[node name="BattleUI" type="CanvasLayer" parent="." groups=["ui_layer"]]
+
+[node name="Hand" type="HBoxContainer" parent="BattleUI"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -75.0
+offset_top = -30.0
+offset_right = 75.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+script = ExtResource("2_kgngg")
+
+[node name="CardUI" parent="BattleUI/Hand" instance=ExtResource("2_b2ha8")]
+layout_mode = 2
+card = ExtResource("4_bs4d1")
+char_stats = ExtResource("5_kjivu")
+
+[node name="CardUI2" parent="BattleUI/Hand" instance=ExtResource("2_b2ha8")]
+layout_mode = 2
+card = ExtResource("4_bs4d1")
+char_stats = ExtResource("5_kjivu")
+
+[node name="CardUI3" parent="BattleUI/Hand" instance=ExtResource("2_b2ha8")]
+layout_mode = 2
+card = ExtResource("5_7d2tf")
+char_stats = ExtResource("5_kjivu")
+
+[node name="ManaUI" parent="BattleUI" instance=ExtResource("11_cf5t3")]
+char_stats = ExtResource("5_kjivu")
+
+[node name="Tooltip" parent="BattleUI" instance=ExtResource("12_h5k10")]
+offset_top = 4.0
+offset_bottom = 40.0
+
+[connection signal="area_entered" from="Enemy" to="Enemy" method="_on_area_entered"]
+[connection signal="area_exited" from="Enemy" to="Enemy" method="_on_area_exited"]

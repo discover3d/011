@@ -1,0 +1,44 @@
+[gd_scene load_steps=2 format=3 uid="uid://bdkqjujl2c38g"]
+
+[ext_resource type="Script" uid="uid://mlnqrxc24618" path="res://script/MainMenu.gd" id="1_ydrng"]
+
+[node name="LoginScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ydrng")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 522.0
+offset_top = 219.0
+offset_right = -405.0
+offset_bottom = -239.0
+
+[node name="EmailInput" type="LineEdit" parent="VBoxContainer"]
+layout_mode = 2
+placeholder_text = "adresse mail"
+
+[node name="PasswordInput" type="LineEdit" parent="VBoxContainer"]
+layout_mode = 2
+placeholder_text = "mot de passe"
+
+[node name="séparation" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="RegisterButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "register"
+
+[node name="LoginButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "login"
+
+[node name="MessageLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2

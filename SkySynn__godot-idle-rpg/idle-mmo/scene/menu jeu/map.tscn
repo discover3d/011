@@ -1,0 +1,53 @@
+[gd_scene load_steps=2 format=3 uid="uid://msnrykvuy5v7"]
+
+[ext_resource type="Script" uid="uid://bogxj80r73upm" path="res://script/map.gd" id="1_jbx3h"]
+
+[node name="Map" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jbx3h")
+
+[node name="ForestButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 164.0
+offset_top = 224.0
+offset_right = -842.0
+offset_bottom = -387.0
+
+[node name="VillageButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 866.0
+offset_top = 147.0
+offset_right = 1012.0
+offset_bottom = 214.0
+
+[node name="MountainButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 535.0
+offset_top = 191.0
+offset_right = 688.0
+offset_bottom = 240.0
+
+[node name="ConfirmButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 624.0
+offset_top = 437.0
+offset_right = 797.0
+offset_bottom = 496.0
+
+[node name="MessageLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 298.0
+offset_top = 464.0
+offset_right = 510.0
+offset_bottom = 497.0

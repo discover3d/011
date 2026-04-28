@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CardPile" load_steps=5 format=3 uid="uid://rbbs0o7lc40g"]
+
+[ext_resource type="Script" path="res://custom_resources/card_pile.gd" id="1_ig6ds"]
+[ext_resource type="Resource" uid="uid://0cdh10ylsgkq" path="res://characters/warrior/cards/warrior_axe_attack.tres" id="1_y8xr8"]
+[ext_resource type="Resource" uid="uid://bdcfddv8bjf68" path="res://characters/warrior/cards/warrior_block.tres" id="2_a32um"]
+[ext_resource type="Resource" uid="uid://qdsgef2ivarj" path="res://characters/warrior/cards/warrior_slash.tres" id="2_ny8r8"]
+
+[resource]
+script = ExtResource("1_ig6ds")
+cards = Array[Resource("res://custom_resources/card.gd")]([ExtResource("1_y8xr8"), ExtResource("1_y8xr8"), ExtResource("1_y8xr8"), ExtResource("1_y8xr8"), ExtResource("2_ny8r8"), ExtResource("2_a32um"), ExtResource("2_a32um"), ExtResource("2_a32um"), ExtResource("2_a32um"), ExtResource("2_ny8r8")])

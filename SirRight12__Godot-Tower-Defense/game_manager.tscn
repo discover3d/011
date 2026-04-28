@@ -1,0 +1,128 @@
+[gd_scene load_steps=22 format=3 uid="uid://6i6yh1tiycmt"]
+
+[ext_resource type="Script" path="res://Base.gd" id="1_asqr1"]
+[ext_resource type="Script" path="res://GameManager.gd" id="1_er8mo"]
+[ext_resource type="Script" path="res://TimeScale.gd" id="2_r60f2"]
+[ext_resource type="Script" path="res://DataManager.gd" id="2_uny71"]
+[ext_resource type="Script" path="res://WaveManager.gd" id="3_sjgfr"]
+[ext_resource type="PackedScene" uid="uid://bi5lbi7rd0omj" path="res://Factions.tscn" id="4_cjto6"]
+[ext_resource type="PackedScene" uid="uid://db1xxjnsoxss6" path="res://basic.tscn" id="4_qnt7u"]
+[ext_resource type="PackedScene" uid="uid://bwc1i6myddq0d" path="res://speedy.tscn" id="5_hsbw5"]
+[ext_resource type="Resource" uid="uid://di56oywi876w2" path="res://Easy.tres" id="7_fytyd"]
+[ext_resource type="PackedScene" uid="uid://cty70vo8qkw5f" path="res://zickey.tscn" id="7_ufg46"]
+[ext_resource type="Script" path="res://TowerRegistry.gd" id="10_erg5a"]
+[ext_resource type="PackedScene" uid="uid://6erd1cmarykt" path="res://Farm.tscn" id="11_4y2gl"]
+[ext_resource type="PackedScene" uid="uid://dvbmgppw84ix5" path="res://Scout.tscn" id="11_pbg38"]
+[ext_resource type="Script" path="res://MoneyManager.gd" id="12_jkxa6"]
+[ext_resource type="PackedScene" uid="uid://c4wy6u2gvyw2g" path="res://sniper.tscn" id="14_l81hn"]
+[ext_resource type="PackedScene" uid="uid://dcx6dfcp4u066" path="res://tower_bar.tscn" id="15_8ruae"]
+[ext_resource type="PackedScene" uid="uid://bpix8v2ktsf0u" path="res://soldier.tscn" id="15_c0sff"]
+[ext_resource type="PackedScene" uid="uid://8qp5smq5g3g5" path="res://time_scale.tscn" id="16_hfatt"]
+[ext_resource type="PackedScene" uid="uid://eiqjv7ll3j7k" path="res://text.tscn" id="18_gmoyv"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_5gmo8"]
+viewport_path = NodePath("Start/Res/SubViewport")
+
+[sub_resource type="LabelSettings" id="LabelSettings_4yqkn"]
+font_size = 4000
+
+[node name="GameManager" type="Node"]
+script = ExtResource("1_er8mo")
+
+[node name="DataManager" type="Node" parent="."]
+script = ExtResource("2_uny71")
+
+[node name="Base" type="Node" parent="."]
+script = ExtResource("1_asqr1")
+max_hp = 100
+temp_shield = 5
+
+[node name="FactionManager" parent="." instance=ExtResource("4_cjto6")]
+
+[node name="TimeScaleManager" type="Node" parent="."]
+script = ExtResource("2_r60f2")
+
+[node name="WaveManager" type="Node" parent="."]
+script = ExtResource("3_sjgfr")
+current_game_mode = ExtResource("7_fytyd")
+basic = ExtResource("4_qnt7u")
+speedy = ExtResource("5_hsbw5")
+zickey = ExtResource("7_ufg46")
+
+[node name="TowerRegistry" type="Node" parent="."]
+script = ExtResource("10_erg5a")
+towers = Array[PackedScene]([ExtResource("11_pbg38"), ExtResource("11_4y2gl"), ExtResource("14_l81hn"), ExtResource("15_c0sff"), ExtResource("11_pbg38")])
+
+[node name="MoneyManager" type="Node" parent="." node_paths=PackedStringArray("money_display")]
+script = ExtResource("12_jkxa6")
+starting_amount = 300
+money_display = NodePath("../TowerBar/TextViewRes/SubViewport/Label")
+
+[node name="TowerBar" parent="." instance=ExtResource("15_8ruae")]
+
+[node name="Start" type="Control" parent="."]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 3
+anchor_left = 0.445
+anchor_top = 0.03
+anchor_right = 0.531
+anchor_bottom = 0.09
+offset_left = 28.8
+offset_right = -29.9521
+offset_bottom = -40.176
+grow_horizontal = 2
+mouse_filter = 1
+
+[node name="ColorRect" type="ColorRect" parent="Start"]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.713726, 0.0941176, 1)
+
+[node name="Button" type="Button" parent="Start"]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="Start"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.15
+anchor_right = 0.85
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("ViewportTexture_5gmo8")
+expand_mode = 1
+
+[node name="Res" type="Node" parent="Start"]
+
+[node name="SubViewport" type="SubViewport" parent="Start/Res"]
+transparent_bg = true
+size = Vector2i(469, 272)
+
+[node name="Label" type="Label" parent="Start/Res/SubViewport"]
+offset_right = 9388.0
+offset_bottom = 5448.0
+scale = Vector2(0.05, 0.05)
+text = "Start"
+label_settings = SubResource("LabelSettings_4yqkn")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimeScale" parent="." instance=ExtResource("16_hfatt")]
+
+[node name="WaveText" parent="." instance=ExtResource("18_gmoyv")]
+mouse_filter = 2
+
+[connection signal="time_scale_changed" from="TimeScale" to="TimeScaleManager" method="_on_time_scale_time_scale_changed"]
